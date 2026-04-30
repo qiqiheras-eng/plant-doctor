@@ -29,7 +29,7 @@ export interface DiagnosisResult {
   }>;
   diagnosedAt: string;
   imageHash: string;
-  source: "openai" | "mock";
+  source: "openai" | "gemini" | "mock";
 }
 
 export interface CareLogEntry {

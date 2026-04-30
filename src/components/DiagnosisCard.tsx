@@ -129,12 +129,16 @@ export function DiagnosisCard({ result, imageDataUrl, onSaveLog }: Props) {
             </span>
             <span
               className={`text-xs px-2 py-0.5 rounded-full ${
-                result.source === "openai"
-                  ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
-                  : "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+                result.source === "mock"
+                  ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"
+                  : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200"
               }`}
             >
-              {result.source === "openai" ? "AI (OpenAI)" : "Demo mode"}
+              {result.source === "gemini"
+                ? "AI (Gemini)"
+                : result.source === "openai"
+                  ? "AI (OpenAI)"
+                  : "Demo mode"}
             </span>
           </div>
           <div>

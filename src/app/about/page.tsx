@@ -11,15 +11,30 @@ export default function AboutPage() {
       <section className="card p-5 space-y-2">
         <h2 className="font-semibold">🤖 Real AI vs. demo mode</h2>
         <p className="text-sm">
-          When the <code>OPENAI_API_KEY</code> environment variable is set, the
-          app uses <strong>OpenAI Vision (GPT-4o-mini)</strong> to identify the
-          most likely entry from the built-in disease catalogue.
+          The app supports two real-AI vision providers and tries them in
+          order:
         </p>
+        <ol className="list-decimal pl-5 text-sm space-y-1">
+          <li>
+            <strong>Google Gemini 1.5 Flash</strong> — when{" "}
+            <code>GEMINI_API_KEY</code> is set. Free tier (15 RPM, 1500
+            requests/day), no credit card required.
+          </li>
+          <li>
+            <strong>OpenAI GPT-4o-mini</strong> — when{" "}
+            <code>OPENAI_API_KEY</code> is set. Paid but very cheap
+            (~$0.0002 per image).
+          </li>
+          <li>
+            <strong>Demo mode</strong> — used when no API key is set, or as a
+            fallback when a real-AI call fails. Deterministic simulation that
+            picks a disease based on a hash of the image bytes.
+          </li>
+        </ol>
         <p className="text-sm">
-          Without an API key, the app runs in <strong>demo mode</strong> — a
-          deterministic simulation that picks a disease based on a hash of the
-          image bytes. This lets you explore the full app flow without any API
-          cost.
+          The model is asked to pick an ID from the curated disease catalogue,
+          so you always see the validated treatment plan — not whatever the
+          model might hallucinate.
         </p>
       </section>
 
